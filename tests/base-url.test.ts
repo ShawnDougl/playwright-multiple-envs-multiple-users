@@ -1,4 +1,5 @@
 import * as context from "@helpers/context";
+import { ElectronicsPage } from "@pages/ElectronicsPage";
 import { test } from "../helpers/base";
 import { LoginPage } from "../pages/LoginPage";
 
@@ -17,6 +18,10 @@ test("Login as both users and verify that they are logged in correctly", async (
 
       const janDoeLoginPage = new LoginPage(janDoePage);
       await janDoeLoginPage.verifyLoginSuccess(JanDoe.email);
+
+      const janDoeElectronicsPage = new ElectronicsPage(janDoePage);
+      await janDoeElectronicsPage.goto();
+      await janDoeLoginPage.logOut(); // Log out Jan Doe before finishing
       await janDoeContext.close(); // 🧼 Clean up after Jan Doe
     }),
 
@@ -30,6 +35,10 @@ test("Login as both users and verify that they are logged in correctly", async (
 
       const pietDoeLoginPage = new LoginPage(pietDoePage);
       await pietDoeLoginPage.verifyLoginSuccess(PietDoe.email);
+
+      const pietDoeElectronicsPage = new ElectronicsPage(pietDoePage);
+      await pietDoeElectronicsPage.goto();
+      await pietDoeLoginPage.logOut(); // Log out Piet Doe before finishing
       await pietDoeContext.close(); // 🧼 Clean up after Piet Doe
     }),
   ]);
