@@ -1,4 +1,4 @@
-import { type Locator, type Page, expect } from "@playwright/test";
+import test, { type Locator, type Page, expect } from "@playwright/test";
 
 type account = {
   username: string;
@@ -22,21 +22,29 @@ export class LoginPage {
     this.emailInpt = this.page.getByRole("textbox", { name: "Email" });
     this.passwordInpt = this.page.getByRole("textbox", { name: "Password" });
 
-    this.loginBtn = this.page.getByRole("button", { name: "Login" });
+    this.loginBtn = this.page.getByRole("button", { name: "Log in" });
 
     this.emailLnk = this.page.getByRole("link", { name: /.+@.+\..+/ });
   }
 
   async navigateTo() {
-    await this.page.goto("/login");
+    await test.step("Navigate to the login page", async () => {
+      await this.page.goto("/login");
+    });
   }
 
   async login(email: string, password: string) {
-    await this.emailInpt.fill(email);
-    await this.passwordInpt.fill(password);
+    await test.step(`Log in with email: ${email}`, async () => {
+      await this.emailInpt.fill(email);
+      await this.passwordInpt.fill(password);
+      await this.loginBtn.click();
+      await expect(this.page).toHaveURL("/");
+    });
   }
 
   async verifyLoginSuccess(email: string) {
-    await expect(this.page.getByRole("link", { name: email })).toBeVisible();
+    await test.step(`Verify that the user is logged in as ${email}`, async () => {
+      await expect(this.page.getByRole("link", { name: email })).toBeVisible();
+    });
   }
 }

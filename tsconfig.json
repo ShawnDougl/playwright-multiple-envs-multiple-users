@@ -6,7 +6,8 @@
     "baseUrl": ".",
     "paths": {
       "@playwright.config": ["playwright.config.ts"],
-      "@pages/*": ["pages/*"]
+      "@pages/*": ["pages/*"],
+      "@helpers/*": ["helpers/*"]
     },
     "esModuleInterop": true,
     "moduleResolution": "node",
