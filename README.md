@@ -36,5 +36,3 @@ A standard Playwright repo looks like:
 ├── package.json
 └── node_modules/```
 ````
-
-I put something in the readme.

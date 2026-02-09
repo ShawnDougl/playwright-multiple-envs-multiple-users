@@ -17,5 +17,4 @@ test("get started link", async ({ page }) => {
   await expect(
     page.getByRole("heading", { name: "Installation" })
   ).toBeVisible();
-  console.log("I made a change in the repository");
 });
