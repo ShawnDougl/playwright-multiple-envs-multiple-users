@@ -9,7 +9,7 @@ export class LandingPage {
     this.loginLink = this.page.getByRole("link", { name: "Login" });
   }
 
-  async goToBaseUrl() {
+  async goTo() {
     await this.page.goto("/");
     await expect(this.page).toHaveURL("/");
   }
