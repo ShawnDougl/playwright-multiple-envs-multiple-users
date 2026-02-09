@@ -1,0 +1,17 @@
+{
+  "compilerOptions": {
+    "forceConsistentCasingInFileNames": true,
+    "target": "ESNext",
+    "module": "commonjs",
+    "baseUrl": "https://demowebshop.tricentis.com/",
+    "paths": {
+      "@playwright.config": ["playwright.config.ts"],
+      "@pages/*": ["pages/*"]
+    },
+    "esModuleInterop": true,
+    "moduleResolution": "node",
+    "strict": true,
+    "skipLibCheck": true
+  },
+  "include": ["tests", "playwright.config.ts"]
+}
