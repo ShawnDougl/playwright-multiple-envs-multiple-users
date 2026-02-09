@@ -3,7 +3,7 @@
     "forceConsistentCasingInFileNames": true,
     "target": "ESNext",
     "module": "commonjs",
-    "baseUrl": "https://demowebshop.tricentis.com/",
+    "baseUrl": ".",
     "paths": {
       "@playwright.config": ["playwright.config.ts"],
       "@pages/*": ["pages/*"]
