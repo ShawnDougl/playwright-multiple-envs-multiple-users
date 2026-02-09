@@ -1,0 +1,23 @@
+{
+  "name": "playwright-workshop",
+  "version": "1.0.0",
+  "description": "This is my repository for a Playwright workshop.",
+  "main": "index.js",
+  "scripts": {},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ShawnDougl/playwright-workshop.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/ShawnDougl/playwright-workshop/issues"
+  },
+  "homepage": "https://github.com/ShawnDougl/playwright-workshop#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.58.2",
+    "@types/node": "^25.2.2"
+  }
+}
