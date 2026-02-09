@@ -1,4 +1,4 @@
-import { type Locator, type Page } from "@playwright/test";
+import { type Locator, type Page, expect } from "@playwright/test";
 
 export class LandingPage {
   readonly page: Page;
@@ -11,5 +11,6 @@ export class LandingPage {
 
   async goToBaseUrl() {
     await this.page.goto("/");
+    await expect(this.page).toHaveURL("/");
   }
 }
