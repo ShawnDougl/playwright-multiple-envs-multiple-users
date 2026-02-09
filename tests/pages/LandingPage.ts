@@ -1,4 +1,4 @@
-import { type Page, type Locator } from "@playwright/test";
+import { type Locator, type Page } from "@playwright/test";
 
 export class LandingPage {
   readonly page: Page;
@@ -6,6 +6,10 @@ export class LandingPage {
 
   constructor(page: Page) {
     this.page = page;
-    this.loginLink = this.page.
+    this.loginLink = this.page.getByRole("link", { name: "Login" });
+  }
+
+  async goToBaseUrl() {
+    await this.page.goto("/");
   }
 }
