@@ -1,5 +1,11 @@
 import { defineConfig, devices } from "@playwright/test";
 
+// Environment urls
+const environmentUrls = {
+  ontwikkel: "ins url",
+  acceptatie: "ins url",
+};
+
 export default defineConfig({
   testDir: "./tests",
   fullyParallel: true,
@@ -9,22 +15,60 @@ export default defineConfig({
   reporter: "html",
   use: {
     trace: "on-first-retry",
-    baseURL: "https://demowebshop.tricentis.com/",
   },
   projects: [
+    // Ontwikkel
     {
-      name: "chromium",
-      use: { ...devices["Desktop Chrome"] },
+      name: "Ontwikkel - login",
+      use: {
+        ...devices["Desktop Chrome"],
+        baseURL: environmentUrls.ontwikkel,
+      },
+      testMatch: "ontwikkel.login.ts",
+      teardown: "Ontwikkel - teardown",
+    },
+    {
+      name: "Ontwikkel - tests",
+      use: {
+        ...devices["Desktop Chrome"],
+        baseURL: environmentUrls.ontwikkel,
+      },
+      dependencies: ["Ontwikkel - login"],
+    },
+    {
+      name: "Ontwikkel - teardown",
+      use: {
+        ...devices["Desktop Chrome"],
+        baseURL: environmentUrls.ontwikkel,
+      },
+      testMatch: "ontwikkel.teardown.ts",
     },
 
+    // Acceptatie
     {
-      name: "firefox",
-      use: { ...devices["Desktop Firefox"] },
+      name: "Acceptatie - login",
+      use: {
+        ...devices["Desktop Chrome"],
+        baseURL: environmentUrls.acceptatie,
+      },
+      testMatch: "acceptatie.login.ts",
+      teardown: "Acceptatie - teardown",
     },
-
     {
-      name: "webkit",
-      use: { ...devices["Desktop Safari"] },
+      name: "Acceptatie - tests",
+      use: {
+        ...devices["Desktop Chrome"],
+        baseURL: environmentUrls.acceptatie,
+      },
+      dependencies: ["Acceptatie - login"],
+    },
+    {
+      name: "Acceptatie - teardown",
+      use: {
+        ...devices["Desktop Chrome"],
+        baseURL: environmentUrls.acceptatie,
+      },
+      testMatch: "acceptatie.teardown.ts",
     },
   ],
 });

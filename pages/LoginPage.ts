@@ -6,56 +6,49 @@ type account = {
 };
 
 export class LoginPage {
-  readonly page: Page;
   readonly account?: account;
 
-  readonly emailInpt: Locator;
-  readonly passwordInpt: Locator;
+  readonly loginMetCredsBtn: Locator;
 
-  readonly registerLink: Locator;
+  readonly gebruikersnaamTxtBox: Locator;
+  readonly wachtwoordTxtBox: Locator;
   readonly loginBtn: Locator;
-  readonly logoutBtn: Locator;
+  readonly ingelogdAlsLnk: Locator;
 
-  readonly emailHeading: Locator;
-
-  constructor(page: Page) {
+  constructor(readonly page: Page) {
     this.page = page;
 
-    this.emailInpt = this.page.getByRole("textbox", { name: "Email" });
-    this.passwordInpt = this.page.getByRole("textbox", { name: "Password" });
+    this.loginMetCredsBtn = page.getByRole("button", {
+      name: "Inloggen met gebruikersnaam en wachtwoord",
+    });
 
-    this.registerLink = this.page.getByRole("link", { name: "Register" });
-    this.loginBtn = this.page.getByRole("button", { name: "Log in" });
-    this.logoutBtn = this.page.getByRole("link", { name: "Log out" });
-
-    this.emailHeading = this.page.getByRole("link", { name: /.+@.+\..+/ });
+    this.gebruikersnaamTxtBox = page.getByRole("textbox", {
+      name: "Gebruikersnaam",
+    });
+    this.wachtwoordTxtBox = page.getByRole("textbox", { name: "Wachtwoord" });
+    this.loginBtn = page.getByRole("button", { name: "Inloggen" });
+    this.ingelogdAlsLnk = page.getByRole("link", { name: /Ingelogd als/ });
   }
 
-  async navigateTo() {
+  async goto() {
     await test.step("Navigate to the login page", async () => {
-      await this.page.goto("/login");
+      await this.page.goto("/");
     });
   }
 
-  async login(email: string, password: string) {
-    await test.step(`Log in with email: ${email}`, async () => {
-      await this.emailInpt.fill(email);
-      await this.passwordInpt.fill(password);
+  async login(username: string, password: string) {
+    await test.step(`Log in with username: ${username} and password: ${password}`, async () => {
+      await expect(async () => {
+        await test.step("Click on the login button to open the login form", async () => {
+          await this.loginMetCredsBtn.click();
+        });
+        await this.gebruikersnaamTxtBox.fill(username);
+      }).toPass();
+      await this.wachtwoordTxtBox.fill(password);
       await this.loginBtn.click();
-      await expect(this.page).toHaveURL("/");
-    });
-  }
-
-  async verifyLoginSuccess(email: string) {
-    await test.step(`Verify that the user is logged in as ${email}`, async () => {
-      await expect(this.page.getByRole("link", { name: email })).toBeVisible();
-    });
-  }
-
-  async logOut() {
-    await test.step("Log out", async () => {
-      await this.logoutBtn.click();
-      await expect(this.registerLink).toBeVisible();
+      await test.step("Verify login success", async () => {
+        await expect(this.ingelogdAlsLnk.getByText(username)).toBeVisible();
+      });
     });
   }
 }
