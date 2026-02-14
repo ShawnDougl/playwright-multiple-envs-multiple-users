@@ -1,27 +1,74 @@
-name: Playwright Tests
+name: Playwright Multi-Stage Tests
 on:
   push:
-    branches: [ main, master ]
+    branches: [main, master]
   pull_request:
-    branches: [ main, master ]
+    branches: [main, master]
+
 jobs:
-  test:
+  # --- STAGE 1: ONTWIKKEL ---
+  dev-stage:
+    name: Ontwikkel - ${{ matrix.project }}
     timeout-minutes: 60
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        project:
+          [
+            "Ontwikkel - tests - Chrome",
+            "Ontwikkel - tests - Microsoft Edge",
+            "Ontwikkel - tests - Mozilla Firefox",
+            "Ontwikkel - tests - Safari",
+            "Ontwikkel - tests - Pixel 5",
+          ]
     steps:
-    - uses: actions/checkout@v4
-    - uses: actions/setup-node@v4
-      with:
-        node-version: lts/*
-    - name: Install dependencies
-      run: npm ci
-    - name: Install Playwright Browsers
-      run: npx playwright install --with-deps
-    - name: Run Playwright tests
-      run: npx playwright test
-    - uses: actions/upload-artifact@v4
-      if: ${{ !cancelled() }}
-      with:
-        name: playwright-report
-        path: playwright-report/
-        retention-days: 30
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+      - name: Install dependencies
+        run: npm ci
+      - name: Install Playwright
+        run: npx playwright install --with-deps
+      - name: Run Tests
+        run: npx playwright test --project="${{ matrix.project }}"
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: dev-report-${{ matrix.project }}
+          path: playwright-report/
+
+  # --- STAGE 2: ACCEPTATIE ---
+  test-stage:
+    name: Test - ${{ matrix.project }}
+    needs: dev-stage # This makes Stage 2 wait for Stage 1
+    timeout-minutes: 60
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        project:
+          [
+            "Acceptatie - tests - Chrome",
+            "Acceptatie - tests - Microsoft Edge",
+            "Acceptatie - tests - Mozilla Firefox",
+            "Acceptatie - tests - Safari",
+            "Acceptatie - tests - Pixel 5",
+          ]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+      - name: Install dependencies
+        run: npm ci
+      - name: Install Playwright
+        run: npx playwright install --with-deps
+      - name: Run Tests
+        run: npx playwright test --project="${{ matrix.project }}"
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: test-report-${{ matrix.project }}
+          path: playwright-report/
