@@ -87,7 +87,7 @@ export default defineConfig({
       teardown: "Acceptatie - teardown",
     },
     {
-      name: "Acceptatie - tests",
+      name: "Acceptatie - tests - Chrome",
       use: {
         ...devices["Desktop Chrome"],
         baseURL: environmentUrls.acceptatie,
