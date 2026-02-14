@@ -1,79 +1,138 @@
-import { defineConfig, devices } from '@playwright/test';
+import { defineConfig, devices } from "@playwright/test";
 
-/**
- * Read environment variables from file.
- * https://github.com/motdotla/dotenv
- */
-// import dotenv from 'dotenv';
-// import path from 'path';
-// dotenv.config({ path: path.resolve(__dirname, '.env') });
+// Environment urls
+const environmentUrls = {
+  ontwikkel: "https://demowebshop.tricentis.com/",
+  acceptatie: "https://demowebshop.tricentis.com/",
+};
 
-/**
- * See https://playwright.dev/docs/test-configuration.
- */
 export default defineConfig({
-  testDir: './tests',
-  /* Run tests in files in parallel */
+  testDir: "./tests",
   fullyParallel: true,
-  /* Fail the build on CI if you accidentally left test.only in the source code. */
   forbidOnly: !!process.env.CI,
-  /* Retry on CI only */
   retries: process.env.CI ? 2 : 0,
-  /* Opt out of parallel tests on CI. */
   workers: process.env.CI ? 1 : undefined,
-  /* Reporter to use. See https://playwright.dev/docs/test-reporters */
-  reporter: 'html',
-  /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
+  reporter: "html",
   use: {
-    /* Base URL to use in actions like `await page.goto('')`. */
-    // baseURL: 'http://localhost:3000',
-
-    /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
-    trace: 'on-first-retry',
+    trace: "on-first-retry",
   },
-
-  /* Configure projects for major browsers */
   projects: [
+    // Ontwikkel
     {
-      name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
+      name: "Ontwikkel - login",
+      use: {
+        ...devices["Desktop Chrome"],
+        baseURL: environmentUrls.ontwikkel,
+      },
+      testMatch: "ontwikkel.login.ts",
+      teardown: "Ontwikkel - teardown",
+    },
+    {
+      name: "Ontwikkel - tests - Chrome",
+      use: {
+        ...devices["Desktop Chrome"],
+        baseURL: environmentUrls.ontwikkel,
+      },
+      dependencies: ["Ontwikkel - login"],
+    },
+    {
+      name: "Ontwikkel - tests - Microsoft Edge",
+      use: {
+        ...devices["Desktop Edge"],
+        baseURL: environmentUrls.ontwikkel,
+      },
+      dependencies: ["Ontwikkel - login"],
+    },
+    {
+      name: "Ontwikkel - tests - Mozilla Firefox",
+      use: {
+        ...devices["Desktop Firefox"],
+        baseURL: environmentUrls.ontwikkel,
+      },
+      dependencies: ["Ontwikkel - login"],
+    },
+    {
+      name: "Ontwikkel - tests - Safari",
+      use: {
+        ...devices["Desktop Safari"],
+        baseURL: environmentUrls.ontwikkel,
+      },
+      dependencies: ["Ontwikkel - login"],
+    },
+    {
+      name: "Ontwikkel - tests - Pixel 5",
+      use: {
+        ...devices["Pixel 5"],
+        baseURL: environmentUrls.ontwikkel,
+      },
+      dependencies: ["Ontwikkel - login"],
+    },
+    {
+      name: "Ontwikkel - teardown",
+      use: {
+        ...devices["Desktop Chrome"],
+        baseURL: environmentUrls.ontwikkel,
+      },
+      testMatch: "ontwikkel.teardown.ts",
     },
 
+    // Acceptatie
     {
-      name: 'firefox',
-      use: { ...devices['Desktop Firefox'] },
+      name: "Acceptatie - login",
+      use: {
+        ...devices["Desktop Chrome"],
+        baseURL: environmentUrls.acceptatie,
+      },
+      testMatch: "acceptatie.login.ts",
+      teardown: "Acceptatie - teardown",
     },
-
     {
-      name: 'webkit',
-      use: { ...devices['Desktop Safari'] },
+      name: "Acceptatie - tests - Chrome",
+      use: {
+        ...devices["Desktop Chrome"],
+        baseURL: environmentUrls.acceptatie,
+      },
+      dependencies: ["Acceptatie - login"],
     },
-
-    /* Test against mobile viewports. */
-    // {
-    //   name: 'Mobile Chrome',
-    //   use: { ...devices['Pixel 5'] },
-    // },
-    // {
-    //   name: 'Mobile Safari',
-    //   use: { ...devices['iPhone 12'] },
-    // },
-
-    /* Test against branded browsers. */
-    // {
-    //   name: 'Microsoft Edge',
-    //   use: { ...devices['Desktop Edge'], channel: 'msedge' },
-    // },
-    // {
-    //   name: 'Google Chrome',
-    //   use: { ...devices['Desktop Chrome'], channel: 'chrome' },
-    // },
+        {
+      name: "Acceptatie - tests - Microsoft Edge",
+      use: {
+        ...devices["Desktop Edge"],
+        baseURL: environmentUrls.acceptatie,
+      },
+      dependencies: ["Acceptatie - login"],
+    },
+    {
+      name: "Acceptatie - tests - Mozilla Firefox",
+      use: {
+        ...devices["Desktop Firefox"],
+        baseURL: environmentUrls.acceptatie,
+      },
+      dependencies: ["Acceptatie - login"],
+    },
+    {
+      name: "Acceptatie - tests - Safari",
+      use: {
+        ...devices["Desktop Safari"],
+        baseURL: environmentUrls.acceptatie,
+      },
+      dependencies: ["Acceptatie - login"],
+    },
+    {
+      name: "Acceptatie - tests - Pixel 5",
+      use: {
+        ...devices["Pixel 5"],
+        baseURL: environmentUrls.acceptatie,
+      },
+      dependencies: ["Acceptatie - login"],
+    },
+    {
+      name: "Acceptatie - teardown",
+      use: {
+        ...devices["Desktop Chrome"],
+        baseURL: environmentUrls.acceptatie,
+      },
+      testMatch: "acceptatie.teardown.ts",
+    },
   ],
-
-  /* Run your local dev server before starting the tests */
-  // webServer: {
-  //   command: 'npm run start',
-  //   url: 'http://localhost:3000',
-  //   reuseExistingServer: !process.env.CI,
-  // },
 });
