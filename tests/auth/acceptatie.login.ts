@@ -1,15 +1,21 @@
 import { test as setup } from "../../base";
 
-setup("Login als beheerder", async ({ loginPage, page }, use) => {
+setup("Login als Jan", async ({ loginPage, page }, use) => {
+  console.log("Inloggen als Jan op de acceptatieomgeving.");
   await loginPage.goto();
-  await loginPage.login("beheerder", "ins password");
-  const adminFile = ".auth/beheerder.json";
-  await page.context().storageState({ path: adminFile });
+  await loginPage.login("jandoe@test.dev", "Welkom01");
+  await setup.step("Sla inlog staat voor Jan op", async () => {
+    const janFile = ".auth/jan.json";
+    await page.context().storageState({ path: janFile });
+  });
 });
 
-setup("Login als melder", async ({ loginPage, page }, use) => {
+setup("Login als Piet", async ({ loginPage, page }, use) => {
+  console.log("Inloggen als Piet op de acceptatieomgeving.");
   await loginPage.goto();
-  await loginPage.login("melder", "ins password");
-  const melderFile = ".auth/melder.json";
-  await page.context().storageState({ path: melderFile });
+  await loginPage.login("pietdoe@test.dev", "Welkom02");
+  await setup.step("Sla inlog staat voor Piet op", async () => {
+    const pietFile = ".auth/piet.json";
+    await page.context().storageState({ path: pietFile });
+  });
 });

@@ -1,49 +1,39 @@
 import { expect, test } from "@base";
 
-test.describe("Login test - melder", () => {
-  test.use({ storageState: ".auth/melder.json" });
-  test("Check 'Ingelogd als ...' voor melder", async ({ homePage, page }) => {
-    await homePage.goto();
-    await expect(page.getByRole("link", { name: /Ingelogd als/ })).toHaveText(
-      "Ingelogd als melder@mail.nl"
-    );
-    await expect(
-      page.getByRole("img", { name: "Onderzoeksmeldingen Afbeelding" })
-    ).toBeVisible();
-  });
-});
-test.describe("Login test - beheerder", () => {
-  test.use({ storageState: ".auth/beheerder.json" });
-  test("Check 'Ingelogd als ...' voor beheerder", async ({
-    homePage,
-    page,
-  }) => {
-    await homePage.goto();
-    await expect(page.getByRole("link", { name: /Ingelogd als/ })).toHaveText(
-      "Ingelogd als beheerder@mail.nl"
-    );
-    await expect(
-      page.getByRole("img", { name: "Onderzoeksmeldingen Afbeelding" })
-    ).toBeVisible();
-  });
+test("Check log in staat voor Jan", async ({ pageInsCreate }) => {
+  const janPage = await pageInsCreate.createPageInstanceFor(".auth/jan.json");
+  await janPage.goto("/");
+  await expect(
+    janPage.getByRole("link", { name: "jandoe@test.dev" }),
+  ).toBeVisible();
 });
 
-test("Interactie met beheerder en melder", async ({ browser }) => {
-  const beheerderContext = await browser.newContext({
-    storageState: ".auth/beheerder.json",
-  });
-  const beheerderPage = await beheerderContext.newPage();
-  await beheerderPage.goto("/");
+test("Check log in staat voor Piet", async ({ pageInsCreate }) => {
+  const janPage = await pageInsCreate.createPageInstanceFor(".auth/piet.json");
+  await janPage.goto("/");
   await expect(
-    beheerderPage.getByRole("link", { name: /Ingelogd als/ })
-  ).toHaveText("Ingelogd als beheerder@mail.nl");
+    janPage.getByRole("link", { name: "pietdoe@test.dev" }),
+  ).toBeVisible();
+});
 
-  const melderContext = await browser.newContext({
-    storageState: ".auth/melder.json",
+test("Jan en Piet doen doen iets in 2 geïsoleerde browsers", async ({
+  pageInsCreate,
+  browser,
+}) => {
+  const janPage = await pageInsCreate.createPageInstanceFor(".auth/jan.json");
+  const pietPage = await pageInsCreate.createPageInstanceFor(".auth/piet.json");
+
+  await test.step("Navigeer naar de basis pagina", async () => {
+    await janPage.goto("/");
+    await pietPage.goto("/");
   });
-  const melderPage = await melderContext.newPage();
-  await melderPage.goto("/");
-  await expect(
-    melderPage.getByRole("link", { name: /Ingelogd als/ })
-  ).toHaveText("Ingelogd als melder@mail.nl");
+
+  await test.step("Verwacht dat Jan en Piet zijn ingelogd", async () => {
+    await expect(
+      janPage.getByRole("link", { name: "jandoe@test.dev" }),
+    ).toBeVisible();
+    await expect(
+      pietPage.getByRole("link", { name: "pietdoe@test.dev" }),
+    ).toBeVisible();
+  });
 });
