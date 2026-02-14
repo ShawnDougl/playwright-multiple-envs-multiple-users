@@ -8,7 +8,7 @@ on:
 jobs:
   # --- STAGE 1: ONTWIKKEL ---
   dev-stage:
-    name: Ontwikkel - ${{ matrix.project }}
+    name: ${{ matrix.project }}
     timeout-minutes: 60
     runs-on: ubuntu-latest
     strategy:
@@ -41,7 +41,7 @@ jobs:
 
   # --- STAGE 2: ACCEPTATIE ---
   test-stage:
-    name: Test - ${{ matrix.project }}
+    name: ${{ matrix.project }}
     needs: dev-stage # This makes Stage 2 wait for Stage 1
     timeout-minutes: 60
     runs-on: ubuntu-latest
