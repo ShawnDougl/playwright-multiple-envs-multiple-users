@@ -7,7 +7,7 @@ on:
 
 jobs:
   # --- STAGE 1: ONTWIKKEL ---
-  dev-stage:
+  Ontwikkel:
     name: ${{ matrix.project }}
     timeout-minutes: 60
     runs-on: ubuntu-latest
@@ -36,13 +36,12 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
         with:
-          name: dev-report-${{ matrix.project }}
+          name: ${{ matrix.project }} - rapport
           path: playwright-report/
 
   # --- STAGE 2: ACCEPTATIE ---
-  test-stage:
+  Acceptatie:
     name: ${{ matrix.project }}
-    needs: dev-stage # This makes Stage 2 wait for Stage 1
     timeout-minutes: 60
     runs-on: ubuntu-latest
     strategy:
@@ -70,5 +69,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
         with:
-          name: test-report-${{ matrix.project }}
+          name: ${{ matrix.project }} - rapport
           path: playwright-report/
